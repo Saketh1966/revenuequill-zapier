@@ -1,0 +1,45 @@
+{
+  "version": "1.0.0",
+  "platformVersion": "15.10.0",
+  "title": "RevenueQuill RevOps Connector",
+  "authentication": {
+    "type": "custom",
+    "fields": [
+      { "key": "apiKey", "label": "RevenueQuill X-API-Key", "required": true, "type": "password" }
+    ],
+    "test": {
+      "url": "http://revenuequill-api:8000/health"
+    }
+  },
+  "triggers": {
+    "billing_leakage_detected": {
+      "key": "billing_leakage_detected",
+      "noun": "Billing Reconciliation",
+      "display": {
+        "label": "New Revenue Leakage or Failed Payment Detected",
+        "description": "Triggers when metered usage, seat counts, or promo expiration mismatches an invoice."
+      },
+      "operation": {
+        "perform": {
+          "url": "http://revenuequill-api:8000/reconciliation/findings"
+        }
+      }
+    }
+  },
+  "creates": {
+    "generate_dunning_draft": {
+      "key": "generate_dunning_draft",
+      "noun": "Dunning Draft",
+      "display": {
+        "label": "Create Draft Recovery Email (Draft-Only Safety Gate)",
+        "description": "Creates a draft billing adjustment or dunning notice without auto-charging cards."
+      },
+      "operation": {
+        "perform": {
+          "url": "http://revenuequill-api:8000/reconciliation/run",
+          "method": "POST"
+        }
+      }
+    }
+  }
+}

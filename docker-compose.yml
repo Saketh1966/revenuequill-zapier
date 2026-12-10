@@ -1,0 +1,10 @@
+services:
+  revenuequill-api:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      REVENUEQUILL_DB_PATH: /app/data/revenuequill.db
+      REVENUEQUILL_API_KEY: ${REVENUEQUILL_API_KEY:-dev-revenuequill-key-change-me}
+    volumes:
+      - ./data:/app/data

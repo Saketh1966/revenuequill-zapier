@@ -1,0 +1,29 @@
+{
+  "zap_title": "RevenueQuill — Metered Billing Reconciliation & Draft-Only Dunning Zap",
+  "trigger": {
+    "app": "StripeWebhooks",
+    "event": "invoice.finalized_or_payment_failed"
+  },
+  "steps": [
+    {
+      "step_number": 1,
+      "type": "webhook_catch",
+      "app": "Webhooks by Zapier",
+      "action": "Catch Hook",
+      "target_path": "/reconciliation/run"
+    },
+    {
+      "step_number": 2,
+      "type": "filter",
+      "app": "Filter by Zapier",
+      "condition": "recoverable_usd > 25.00"
+    },
+    {
+      "step_number": 3,
+      "type": "action",
+      "app": "Gmail / Slack (Draft Mode)",
+      "action": "Create Draft Notice",
+      "draft_only": true
+    }
+  ]
+}

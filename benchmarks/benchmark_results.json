@@ -1,0 +1,11 @@
+{
+  "accounts_audited": 120,
+  "reconciliation_latency_ms": 5.79,
+  "planted_revenue_leakage_usd": 42975.33,
+  "revenuequill_recoverable_usd": 42975.33,
+  "naive_pass_through_recoverable_usd": 0.0,
+  "leakage_capture_pct": 100.0,
+  "draft_notices_queued": 60,
+  "audit_chain_valid": true,
+  "zapier_specs_valid": true
+}
